@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 800" preserveAspectRatio="xMidYMax slice">
+<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7fe8"/><stop offset=".6" stop-color="#8fc7ff"/><stop offset="1" stop-color="#d9efff"/></linearGradient>
+<pattern id="w" width="34" height="40" patternUnits="userSpaceOnUse"><rect x="6" y="8" width="22" height="24" fill="#7fb8f2" stroke="#fff" stroke-width="2"/></pattern></defs>
+<rect width="390" height="800" fill="url(#s)"/>
+<g fill="#fff" opacity=".92"><ellipse cx="70" cy="120" rx="55" ry="22"/><ellipse cx="108" cy="104" rx="38" ry="22"/><ellipse cx="312" cy="200" rx="60" ry="22"/><ellipse cx="342" cy="182" rx="34" ry="20"/><ellipse cx="200" cy="330" rx="50" ry="16"/></g>
+<rect x="-10" y="470" width="250" height="260" fill="#f1e3cf"/><rect x="-10" y="470" width="250" height="260" fill="url(#w)"/><rect x="-10" y="452" width="250" height="22" fill="#e07b3c"/>
+<rect x="215" y="505" width="220" height="230" fill="#ecd9c0"/><rect x="215" y="505" width="220" height="230" fill="url(#w)"/><rect x="215" y="489" width="220" height="20" fill="#d96f32"/>
+<rect y="700" width="390" height="100" fill="#4cb74a"/>
+<g fill="#2f9e3e"><circle cx="20" cy="715" r="34"/><circle cx="75" cy="730" r="28"/><circle cx="330" cy="715" r="36"/><circle cx="378" cy="735" r="28"/><circle cx="195" cy="750" r="26"/></g>
+</svg>
