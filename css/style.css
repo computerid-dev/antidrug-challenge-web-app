@@ -139,3 +139,4 @@ body{font-family:"Baloo 2","Nunito","Segoe UI",Roboto,Arial,sans-serif}
 .abs.onsky{left:6%;right:6%;text-align:center;background:rgba(255,255,255,.88);border-radius:14px;padding:6px 10px;font-size:.95rem}
 .failbox{gap:6px}.failbox .big{font-size:2.4rem}
 .body .center{display:flex;justify-content:center}
+.sprite.hm{--s:150px}
