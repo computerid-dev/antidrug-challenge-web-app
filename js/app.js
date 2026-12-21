@@ -74,11 +74,11 @@ splash(){
     if(n){try{const d=await db.collection("users").doc(n).get();if(d.exists){cache.user=d.data();return go("home")}}catch(e){toast("Tidak bisa terhubung ke server")}}
     go("auth");
   },1600);
-  return `<section class="pg bg-splash" style="--ar:.4752"><div class="abs" style="top:calc(var(--H)*.868)"><div class="ldbar" role="progressbar" aria-label="Memuat"><i></i></div></div><p class="abs loadtxt" style="top:calc(var(--H)*.922)">Loading...</p></section>`;
+  return `<section class="pg bg-splash" style="--ar:.4745"><div class="abs" style="top:calc(var(--H)*.895)"><div class="ldbar" role="progressbar" aria-label="Memuat"><i></i></div></div><p class="abs loadtxt" style="top:calc(var(--H)*.945)">Loading...</p></section>`;
 },
 auth(){
   const reg=state.mode==="register";
-  return `<section class="pg bg-login" style="--ar:.4972"><form id="authForm" class="abs form" style="top:calc(var(--H)*.385)" novalidate>
+  return `<section class="pg bg-login" style="--ar:.4992"><form id="authForm" class="abs form" style="top:calc(var(--H)*.40)" novalidate>
     <div class="fld">${IC.user}<label class="sr" for="un">Username</label><input id="un" placeholder="Username" autocomplete="username" maxlength="16"></div>
     <div class="fld">${IC.pass}<label class="sr" for="pw">Password</label><input id="pw" type="password" placeholder="Password" autocomplete="${reg?"new-password":"current-password"}"></div>
     ${reg?`<div class="pick" role="radiogroup" aria-label="Pilih karakter"><label>${pose("cowok","stop","thumb")}<input type="radio" name="av" value="cowok" checked><span>Cowok</span></label><label>${pose("cewek","stop","thumb")}<input type="radio" name="av" value="cewek"><span>Cewek</span></label></div>`:""}
@@ -89,9 +89,9 @@ auth(){
 },
 home(){
   const u=me(),lv=levelOf(u.points);
-  return `<section class="pg bg-login col" style="--ar:.4972"><div class="body"><div class="hdr"><div class="pav">${pose(u.avatar,"stop","avatar")}</div><div class="hn"><strong>${esc(u.name)}</strong><span>Lv. ${lv}</span></div><span class="coinb">${IC.coin}<b>${u.points}</b></span></div>
-  <div style="height:calc(var(--H)*.235)"></div>
-  <div class="center">${pose(u.avatar,"semangat","mid")}</div>
+  return `<section class="pg bg-login col" style="--ar:.4992"><div class="body"><div class="hdr"><div class="pav">${pose(u.avatar,"stop","avatar")}</div><div class="hn"><strong>${esc(u.name)}</strong><span>Lv. ${lv}</span></div><span class="coinb">${IC.coin}<b>${u.points}</b></span></div>
+  <div style="height:calc(var(--H)*.37 - 64px)"></div>
+  <div class="center">${pose(u.avatar,"semangat","hm")}</div>
   <div class="menu"><button class="pill y lg" data-go="map">${IC.play}<span>Mulai Permainan</span></button>
   <button class="pill b" data-go="misi">${IC.check}<span>Misi Harian</span></button>
   <button class="pill b" data-go="materi">${IC.book}<span>Materi Edukasi</span></button>
@@ -114,10 +114,10 @@ quiz(){
 hasil(){
   const s=STAGES.find(x=>x.id===state.stage),n=state.qs.length,pass=state.ok>=PASS_MARK,u=me();
   const info=`<p class="abs onsky" style="top:calc(var(--H)*.86)">Benar <strong>${state.ok}</strong> dari ${n} soal di ${s.name}${pass?"":`. Lulus jika benar minimal ${PASS_MARK}.`}</p>`;
-  if(pass)return `<section class="pg bg-result" style="--ar:.4523"><div class="abs ctr" style="top:calc(var(--H)*.585)"><span class="ptschip">${state.gain?`+${state.gain} Poin`:"Tanpa tambahan poin"}</span></div>
-  <div class="abs ctr" style="top:calc(var(--H)*.70)"><button class="pill p" data-go="map"><span>Lanjut</span></button></div>${info}</section>`;
-  return `<section class="pg bg-login" style="--ar:.4972"><div class="abs ctr failbox" style="top:calc(var(--H)*.335)"><h1 class="big white">Belum Berhasil</h1>${pose(u.avatar,"sedih","mid")}</div>
-  <div class="abs ctr col2" style="top:calc(var(--H)*.69)"><button class="pill y" data-stage="${s.id}"><span>Coba lagi</span></button><button class="pill b" data-go="map"><span>Kembali ke peta</span></button></div>${info}</section>`;
+  if(pass)return `<section class="pg bg-result" style="--ar:.4507"><div class="abs ctr" style="top:calc(var(--H)*.62)"><span class="ptschip">${state.gain?`+${state.gain} Poin`:"Tanpa tambahan poin"}</span></div>
+  <div class="abs ctr" style="top:calc(var(--H)*.745)"><button class="pill p" data-go="map"><span>Lanjut</span></button></div>${info}</section>`;
+  return `<section class="pg bg-login" style="--ar:.4992"><div class="abs ctr failbox" style="top:calc(var(--H)*.40)"><h1 class="big white">Belum Berhasil</h1>${pose(u.avatar,"sedih","hm")}</div>
+  <div class="abs ctr col2" style="top:calc(var(--H)*.73)"><button class="pill y" data-stage="${s.id}"><span>Coba lagi</span></button><button class="pill b" data-go="map"><span>Kembali ke peta</span></button></div>${info}</section>`;
 },
 setting(){
   const u=me();
